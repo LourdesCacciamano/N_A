@@ -134,7 +134,10 @@ async function cargarRutina() {
             html += `<tr><td colspan="3" class="tituloGrupo">${titulo}</td></tr>`;
 
             grupo.forEach((ej) => {
-                html += `<tr class="filaEj"><td>${contador++}</td><td>${ej.ejercicio}</td><td>${ej.cantidad}</td></tr>`;
+                // si a un ejercicio le falta o le está mal escrito el campo
+                // (ej: "cantidad " con un espacio de más), mostramos vacío
+                // en vez de romper y tapar el resto de la activación/días
+                html += `<tr class="filaEj"><td>${contador++}</td><td>${ej.ejercicio || ""}</td><td>${ej.cantidad || ""}</td></tr>`;
             });
         });
 
@@ -144,7 +147,7 @@ async function cargarRutina() {
             html += `<tr><td colspan="3" class="tituloGrupo">${titulo}</td></tr>`;
 
             rutina.activacion.movilidad.forEach((ej) => {
-                html += `<tr class="filaEj"><td>${contador++}</td><td>${ej.ejercicio}</td><td>${ej.cantidad}</td></tr>`;
+                html += `<tr class="filaEj"><td>${contador++}</td><td>${ej.ejercicio || ""}</td><td>${ej.cantidad || ""}</td></tr>`;
             });
         }
 
@@ -160,7 +163,11 @@ async function cargarRutina() {
         if (rutina[clave] && tabla) {
             let html = "";
             rutina[clave].forEach((ej, index) => {
-                html += `<tr><td>${index + 1}</td><td>${ej.ejercicio.replace(/\n/g, '<br>')}</td><td>${ej.cantidad.replace(/\n/g, '<br>')}</td></tr>`;
+                // mismo cuidado que en activación: un campo mal cargado no
+                // debe tirar error y cortar los días que vienen después
+                const ejercicio = (ej.ejercicio || "").replace(/\n/g, '<br>');
+                const cantidad = (ej.cantidad || "").replace(/\n/g, '<br>');
+                html += `<tr><td>${index + 1}</td><td>${ejercicio}</td><td>${cantidad}</td></tr>`;
             });
             tabla.innerHTML = html;
 
