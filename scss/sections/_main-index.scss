@@ -553,10 +553,6 @@
         margin-top: 0px;
     }
 
-    #carouselExampleSlidesOnly {
-        height: 35dvh;
-    }
-
     //CAMBIOS
     .cambiosWrap {
         border-top-width: 2px;
@@ -568,6 +564,7 @@
         font-size: 50px;
         margin-bottom: -5px;
         text-align: justify;
+        margin-left: 0;
     }
 
     .cambiosGrid {
@@ -600,6 +597,7 @@
         font-size: 50px;
         margin-bottom: 6px;
         text-align: justify;
+        margin-left: 0;
     }
 
     .planRow {
@@ -627,11 +625,6 @@
 
 @media (min-width:431px) and (max-width:768px) {
 
-    // CARROUSEL 1
-    #carouselExampleSlidesOnly {
-        height: 35dvh;
-    }
-
     //CAMBIOS
     .cambiosWrap {
         padding-top: 38px;
@@ -639,6 +632,7 @@
 
     .cambiosTitulo {
         font-size: 54px;
+        margin-left: 0;
     }
 
     .cambiosGrid {
@@ -671,6 +665,7 @@
 
     .planesTitulo {
         font-size: 54px;
+        margin-left: 0;
     }
 
     .planCard.planDestacado {

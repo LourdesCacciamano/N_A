@@ -876,9 +876,6 @@ main {
   .img3Carrousel {
     margin-top: 0px;
   }
-  #carouselExampleSlidesOnly {
-    height: 35dvh;
-  }
   .cambiosWrap {
     border-top-width: 2px;
     padding-top: 19px;
@@ -888,6 +885,7 @@ main {
     font-size: 50px;
     margin-bottom: -5px;
     text-align: justify;
+    margin-left: 0;
   }
   .cambiosGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -913,6 +911,7 @@ main {
     font-size: 50px;
     margin-bottom: 6px;
     text-align: justify;
+    margin-left: 0;
   }
   .planRow {
     padding: 30px 14px;
@@ -932,14 +931,12 @@ main {
   }
 }
 @media (min-width: 431px) and (max-width: 768px) {
-  #carouselExampleSlidesOnly {
-    height: 35dvh;
-  }
   .cambiosWrap {
     padding-top: 38px;
   }
   .cambiosTitulo {
     font-size: 54px;
+    margin-left: 0;
   }
   .cambiosGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -965,6 +962,7 @@ main {
   }
   .planesTitulo {
     font-size: 54px;
+    margin-left: 0;
   }
   .planCard.planDestacado {
     transform: none;
