@@ -33,9 +33,8 @@ body {
   min-height: 100vh;
 }
 
-html, body {
+html {
   overflow-x: hidden;
-  overflow-y: visible;
 }
 
 body:has(.mainIndex)::before {
@@ -43,7 +42,7 @@ body:has(.mainIndex)::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(50deg, white, black);
+  background: linear-gradient(50deg, black, white);
 }
 
 main {
@@ -53,10 +52,9 @@ main {
 .header {
   background-color: #272924 !important;
   width: 100%;
-  height: 135px;
   padding: 0 16px;
   box-shadow: 0 1px 4px white;
-  border-bottom: 3px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
 }
 
 .header .container-fluid {
@@ -388,7 +386,7 @@ main {
   padding-top: 200px;
 }
 .mainIndex > h2 {
-  margin: -75px 0 0;
+  margin: -71px 0 0;
   padding: 20px 0;
   background-color: black;
   font-family: "Bebas Neue", sans-serif;
@@ -400,6 +398,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 15px;
+  margin-bottom: -15px;
 }
 .mainIndex > h2::before, .mainIndex > h2::after {
   content: "";
@@ -417,11 +416,12 @@ main {
 /*CARROUSEL FOTOS ALEATORIAS ---------------------------*/
 #carouselExampleSlidesOnly {
   width: 100% !important;
-  height: 80dvh;
-  /* viewport real en iOS */
-  max-height: 350px;
-  /* <--- Limita la altura del carrusel */
+  aspect-ratio: 1896/830;
+  height: auto;
+  max-height: 550px;
+  /* <--- Limita la altura del carrusel en pantallas muy anchas */
   overflow: hidden;
+  touch-action: pan-y;
   margin-bottom: 10px;
 }
 
@@ -447,26 +447,28 @@ main {
   background-color: #0d0d0d;
 }
 
-.cambiosTitulo {
-  margin: 0 0 18px;
-  padding: 20px 0;
-  background-color: black;
-  font-family: "Bebas Neue", sans-serif;
-  font-weight: bold;
-  color: white;
-  text-align: center;
-  font-size: 59px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
+.imgNuevo1Carrousel,
+.imgNuevo2Carrousel {
+  object-position: center !important;
 }
-.cambiosTitulo::before, .cambiosTitulo::after {
-  content: "";
-  height: 1px;
-  width: 84px;
-  background: #fffdfd;
-  opacity: 0.5;
+
+.cambiosWrap {
+  border-top: 6px solid white;
+  padding-top: 50px;
+}
+
+.cambiosTitulo {
+  margin: 0 0 34px;
+  padding: 0 20px;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: normal;
+  color: white;
+  text-align: left;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  font-size: 84px;
+  margin-left: 139px;
 }
 
 .cambiosGrid {
@@ -500,13 +502,14 @@ main {
 
 .cambioTile {
   position: relative;
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   aspect-ratio: 700/497;
   background-color: #272924;
   cursor: ew-resize;
   touch-action: pan-y;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  border: 3px solid white;
+  box-shadow: none;
 }
 
 .cambioImg {
@@ -573,8 +576,9 @@ main {
 .cambioCaption .cambioCat {
   display: inline-block;
   font-family: "Open Sans", sans-serif;
+  font-weight: 800;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fffdfd;
   opacity: 0.75;
@@ -582,7 +586,7 @@ main {
 }
 .cambioCaption h3 {
   font-family: "Bebas Neue", sans-serif;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: normal;
   color: white;
   margin: 0;
@@ -600,26 +604,25 @@ main {
   border-color: black;
 }
 
-.planesTitulo {
-  margin: 0;
-  padding: 20px 0;
-  background-color: black;
-  font-family: "Bebas Neue", sans-serif;
-  font-weight: bold;
-  color: white;
-  text-align: center;
-  font-size: 59px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
+.planesWrap {
+  scroll-margin-top: 135px;
+  border-top: 6px solid white;
+  margin-top: -2px;
+  padding-top: 50px;
 }
-.planesTitulo::before, .planesTitulo::after {
-  content: "";
-  height: 1px;
-  width: 84px;
-  background: #fffdfd;
-  opacity: 0.5;
+
+.planesTitulo {
+  margin: 0 0 10px;
+  padding: 0 20px;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: normal;
+  color: white;
+  text-align: left;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  font-size: 84px;
+  margin-left: 120px;
 }
 
 .planRow {
@@ -661,16 +664,16 @@ main {
   flex: 1 1 280px;
   min-width: 240px;
   background-color: #272924;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0px 4px 10px black;
+  border: 3px solid white;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
 }
 
 .planCard.planDestacado {
   transform: translateY(-14px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
 .planTag {
@@ -681,12 +684,12 @@ main {
   background-color: white;
   color: black;
   font-family: "Open Sans", sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 6px 14px;
+  border-radius: 0;
 }
 
 .planImg {
@@ -747,14 +750,14 @@ main {
 .planBtn {
   margin-top: 6px;
   text-align: center;
-  padding: 11px;
-  border-radius: 6px;
+  padding: 14px;
+  border-radius: 0;
   background-color: black;
   color: white;
   font-family: "Open Sans", sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.2s;
@@ -867,8 +870,7 @@ main {
     padding-top: 208px;
   }
   .mainIndex > h2 {
-    margin-bottom: 3px;
-    margin-top: -107px;
+    margin-top: -117px;
     font-size: 30px;
   }
   .img3Carrousel {
@@ -877,9 +879,15 @@ main {
   #carouselExampleSlidesOnly {
     height: 35dvh;
   }
+  .cambiosWrap {
+    border-top-width: 2px;
+    padding-top: 19px;
+    margin-top: -7px;
+  }
   .cambiosTitulo {
-    font-size: 27px;
-    padding-top: 24px;
+    font-size: 50px;
+    margin-bottom: -5px;
+    text-align: justify;
   }
   .cambiosGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -896,9 +904,15 @@ main {
   .cambiosGrid .cambioTile:nth-child(5) {
     grid-column: span 2;
   }
+  .planesWrap {
+    border-top-width: 3px;
+    margin-top: -27px;
+    padding-top: 17px;
+  }
   .planesTitulo {
-    font-size: 27px;
-    padding: 16px 20px;
+    font-size: 50px;
+    margin-bottom: 6px;
+    text-align: justify;
   }
   .planRow {
     padding: 30px 14px;
@@ -921,6 +935,12 @@ main {
   #carouselExampleSlidesOnly {
     height: 35dvh;
   }
+  .cambiosWrap {
+    padding-top: 38px;
+  }
+  .cambiosTitulo {
+    font-size: 54px;
+  }
   .cambiosGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -938,6 +958,13 @@ main {
   .combo img {
     object-fit: contain !important;
     background-color: #000;
+  }
+  .planesWrap {
+    margin-top: 50px;
+    padding-top: 38px;
+  }
+  .planesTitulo {
+    font-size: 54px;
   }
   .planCard.planDestacado {
     transform: none;
@@ -957,6 +984,7 @@ main {
   background-color: #272924;
   padding: 20px 40px;
   margin-top: 117px;
+  border-top: 6px solid white;
 }
 .footer .section-footer {
   display: flex;

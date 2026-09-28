@@ -1,0 +1,17 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-09-28T22:00:00Z" },
+  "title": "Inicio NA — rediseño",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 3500, "title": "A — Bloques Editorial" },
+    "ConceptoB.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 3500, "title": "B — Tipografía Masiva" },
+    "ConceptoC.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 3500, "title": "C — Fotografía Envolvente" }
+  },
+  "order": ["Main.dc.html", "ConceptoB.dc.html", "ConceptoC.dc.html"],
+  "notes": {
+    "n1": { "x": 0, "y": -160, "text": "3 opciones — mismo contenido, distinta estética (dentro de la misma paleta gris/negro actual)", "kind": "title1", "maxW": 4480 }
+  },
+  "designSystems": []
+}

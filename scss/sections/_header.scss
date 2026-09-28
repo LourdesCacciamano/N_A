@@ -7,9 +7,13 @@ body{
     flex-direction: column;
     min-height: 100vh; // así el body siempre mide, como mínimo, toda la pantalla
 }
-html, body{
+// Solo en html (no en body): si overflow-x:hidden se pone en los dos, el
+// spec de CSS obliga a que overflow-y compute a "auto" en ambos (no se puede
+// mezclar "hidden" en un eje con "visible" en el otro) — eso creaba DOS
+// contenedores de scroll independientes (html y body), cada uno con su
+// propia barra: la barra gris de más que aparecía al lado de la del sistema.
+html{
     overflow-x: hidden;
-    overflow-y: visible; // sin esto, el navegador crea un scroll vertical extra (spec de CSS overflow) — la barra de al lado que sobraba
 }
 
 // degradé único de fondo, solo para el inicio (":has(.mainIndex)" detecta
@@ -21,7 +25,7 @@ body:has(.mainIndex)::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(50deg, white, black);
+    background: linear-gradient(50deg, black, white);
 }
 
 // el <main> de cada página (mainIndex, mainPlan, etc.) crece para ocupar
@@ -33,10 +37,9 @@ main {
 .header {
     background-color: $gris-mas-oscuro !important;
     width: 100%;
-    height: 135px;
     padding: 0 16px;
     box-shadow: 0 1px 4px white;
-    border-bottom: 3px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
 }
 
 .header .container-fluid {

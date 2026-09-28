@@ -6,10 +6,12 @@
 
 function iniciarCambiosReveal() {
     const tiles = document.querySelectorAll(".cambioTile");
+    const UMBRAL = 8; // px que tiene que moverse el dedo antes de decidir si es scroll o arrastre
 
     tiles.forEach((tile, indice) => {
         let dragging = false;
         let tocado = false;
+        let pendiente = null; // { pointerId, startX, startY } mientras se decide la dirección del gesto táctil
 
         function setSplit(clientX) {
             const rect = tile.getBoundingClientRect();
@@ -19,16 +21,44 @@ function iniciarCambiosReveal() {
         }
 
         tile.addEventListener("pointerdown", (e) => {
+            if (e.pointerType === "touch") {
+                // en touch no arrancamos el arrastre todavía: esperamos el
+                // pointermove para ver si el gesto es horizontal (arrastre) o
+                // vertical (scroll de la página) y recién ahí decidimos
+                pendiente = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY };
+                return;
+            }
             dragging = true;
             tocado = true;
             setSplit(e.clientX);
             tile.setPointerCapture(e.pointerId);
         });
         tile.addEventListener("pointermove", (e) => {
-            if (dragging) setSplit(e.clientX);
+            if (dragging) {
+                setSplit(e.clientX);
+                return;
+            }
+            if (pendiente && e.pointerId === pendiente.pointerId) {
+                const deltaX = e.clientX - pendiente.startX;
+                const deltaY = e.clientY - pendiente.startY;
+                if (Math.abs(deltaX) > UMBRAL || Math.abs(deltaY) > UMBRAL) {
+                    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+                        // gesto horizontal: recién acá capturamos el puntero y arrancamos el arrastre
+                        dragging = true;
+                        tocado = true;
+                        tile.setPointerCapture(e.pointerId);
+                        setSplit(e.clientX);
+                    }
+                    pendiente = null; // ya se decidió para un lado o el otro
+                }
+            }
         });
-        tile.addEventListener("pointerup", () => (dragging = false));
-        tile.addEventListener("pointercancel", () => (dragging = false));
+        function soltar() {
+            dragging = false;
+            pendiente = null;
+        }
+        tile.addEventListener("pointerup", soltar);
+        tile.addEventListener("pointercancel", soltar);
 
         if (indice !== 0) return; // el resto se queda quieta a la mitad (50% por default en el CSS)
 

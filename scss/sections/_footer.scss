@@ -3,6 +3,7 @@
     background-color: $gris-mas-oscuro;
     padding: 20px 40px;
     margin-top: 117px;
+    border-top: 6px solid white; // opción B: franja gruesa como divisor
 
     .section-footer {
         display: flex;
