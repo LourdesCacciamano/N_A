@@ -79,6 +79,79 @@
     width: 30%;
 }
 
+// columna "Peso" de cada día: el alumno anota lo que usó y queda guardado
+.tablaPeso {
+    th:nth-child(1),
+    td:nth-child(1) {
+        width: 34px;
+        padding-left: 4px;
+        padding-right: 4px;
+        text-align: center;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+        width: 96px;
+        text-align: center;
+    }
+}
+
+.celdaPeso {
+    vertical-align: middle;
+}
+
+.celdaSinPeso {
+    color: $gris-claro;
+}
+
+.inputPeso {
+    width: 76px;
+    height: 38px;
+    padding: 0 4px;
+    text-align: center;
+    font-family: $oswald;
+    font-size: 18px;
+    color: black;
+    background-color: white;
+    border: 1px solid $gris-claro;
+    border-radius: 6px;
+
+    &:focus {
+        outline: none;
+        border-color: black;
+        box-shadow: 0 0 0 2px $gris-mas-claro;
+    }
+}
+
+.antesPeso {
+    min-height: 13px;
+    margin-top: 2px;
+    font-family: $open-sans;
+    font-size: 11px;
+    line-height: 1.1;
+    color: $gris-oscuro-claro;
+}
+
+.estadoPesos {
+    margin: 0 0 8px;
+    text-align: center;
+    font-family: $open-sans;
+    font-size: 13px;
+    color: $gris-oscuro;
+
+    &:empty {
+        display: none;
+    }
+
+    &[data-tipo="error"] {
+        color: #a32d2d;
+    }
+
+    &[data-tipo="sinConexion"] {
+        color: #664d03;
+    }
+}
+
 .avisoOffline {
     background: #fff3cd;
     color: #664d03;
@@ -105,6 +178,25 @@
     }
     .tituloDiaTexto{
         font-size: 21px;
+    }
+    .tablaPeso {
+        th:nth-child(1),
+        td:nth-child(1) {
+            width: 26px;
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+
+        th:nth-child(4),
+        td:nth-child(4) {
+            width: 74px;
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+    }
+    .inputPeso {
+        width: 64px;
+        font-size: 16px; // 16px o más evita que iPhone haga zoom al tocar el campo
     }
 }
 

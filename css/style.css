@@ -2781,6 +2781,71 @@ tr:nth-child(even) {
   width: 30%;
 }
 
+.tablaPeso th:nth-child(1),
+.tablaPeso td:nth-child(1) {
+  width: 34px;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+.tablaPeso th:nth-child(4),
+.tablaPeso td:nth-child(4) {
+  width: 96px;
+  text-align: center;
+}
+
+.celdaPeso {
+  vertical-align: middle;
+}
+
+.celdaSinPeso {
+  color: #87877F;
+}
+
+.inputPeso {
+  width: 76px;
+  height: 38px;
+  padding: 0 4px;
+  text-align: center;
+  font-family: "Oswald", sans-serif;
+  font-size: 18px;
+  color: black;
+  background-color: white;
+  border: 1px solid #87877F;
+  border-radius: 6px;
+}
+.inputPeso:focus {
+  outline: none;
+  border-color: black;
+  box-shadow: 0 0 0 2px #C9C6C7;
+}
+
+.antesPeso {
+  min-height: 13px;
+  margin-top: 2px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 11px;
+  line-height: 1.1;
+  color: #7E7E72;
+}
+
+.estadoPesos {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  color: #3F4239;
+}
+.estadoPesos:empty {
+  display: none;
+}
+.estadoPesos[data-tipo=error] {
+  color: #a32d2d;
+}
+.estadoPesos[data-tipo=sinConexion] {
+  color: #664d03;
+}
+
 .avisoOffline {
   background: #fff3cd;
   color: #664d03;
@@ -2808,6 +2873,22 @@ tr:nth-child(even) {
   }
   .tituloDiaTexto {
     font-size: 21px;
+  }
+  .tablaPeso th:nth-child(1),
+  .tablaPeso td:nth-child(1) {
+    width: 26px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .tablaPeso th:nth-child(4),
+  .tablaPeso td:nth-child(4) {
+    width: 74px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .inputPeso {
+    width: 64px;
+    font-size: 16px;
   }
 }
 @media (min-width: 431px) and (max-width: 768px) {
