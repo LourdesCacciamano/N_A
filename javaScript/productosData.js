@@ -18,8 +18,8 @@ const PRODUCTOS_NA = [
         img: "https://res.cloudinary.com/dhxbif0h1/image/upload/v1782931073/NA/ceb4c583-81b6-4d51-b9a0-0096dc5a9c01_kfj2uf.jpg",
         marca: "- Marca: STAR NUTRITION",
         contenido: "- Contiene: 1kg",
-        precioViejo: 85000,
-        precio: 73000,
+        precioViejo: 104000,
+        precio: 85000,
         sabores: ["Vainilla", "Frutilla", "Chocolate"]
     },
     {
