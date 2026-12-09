@@ -1,0 +1,1300 @@
+// INFORME DE PROGRESO (alumno y panel del profe)
+
+$inf-fondo: #000;
+$inf-panel: #f3f2ef;
+$inf-negro: #0b0b0b;
+$inf-bueno: #5fd068;
+$inf-malo: #f0a040;
+
+// toda la página en negro: sin esto el fondo blanco del body se ve debajo del área negra
+body:has(.mainInforme) {
+    background-color: $inf-fondo;
+
+    .footer {
+        margin-top: 0;
+    }
+}
+
+.mainInforme {
+    min-height: 70vh;
+    padding: 175px 12px 30px;
+    background-color: $inf-fondo;
+    color: white;
+}
+
+// los display de abajo pisarían al atributo hidden
+.mainInforme [hidden] {
+    display: none !important;
+}
+
+// el informe ocupa todo el ancho de la pantalla
+.informe {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.informeAviso {
+    max-width: 560px;
+    margin: 40px auto;
+    text-align: center;
+    font-family: $open-sans;
+    font-size: 17px;
+    line-height: 1.5;
+    color: $gris-mas-claro;
+}
+
+// ---------- encabezado del informe ----------
+.infHeader {
+    padding: 0 6px 18px;
+    text-align: center;
+
+    // raya divisora arriba del título: no llega a los bordes de la pantalla
+    .infLinea {
+        width: 60%;
+        max-width: 560px;
+        height: 1px;
+        margin: 0 auto 20px;
+        border: 0;
+        background-color: rgba(255, 255, 255, .35);
+        opacity: 1;
+    }
+
+    h1 {
+        margin: 0;
+        font-family: $bebas-neue;
+        font-size: 44px;
+        line-height: 1;
+        color: white;
+    }
+
+    p {
+        margin: 4px 0 0;
+        font-family: $open-sans;
+        font-size: 12px;
+        letter-spacing: .14em;
+        color: $gris-mas-claro;
+    }
+}
+
+// ---------- paneles ----------
+.infPanel {
+    margin-bottom: 14px;
+    padding: 18px;
+    background-color: $inf-panel;
+    border-radius: 18px;
+    color: #111;
+    font-family: $open-sans;
+}
+
+.infTitulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-family: $bebas-neue;
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #111;
+
+    i {
+        font-size: 18px;
+    }
+}
+
+.infDatos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+}
+
+.infDato {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    > i {
+        margin-top: 2px;
+        font-size: 22px;
+        color: #111;
+    }
+
+    > div {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.infEtiqueta {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #111;
+}
+
+.infVal {
+    display: block;
+    min-height: 26px;
+    padding-top: 3px;
+    font-size: 15px;
+    color: #222;
+}
+
+.infNombre {
+    font-weight: 700;
+}
+
+.infFila {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.infChip {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: #111;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.infInput {
+    width: 100%;
+    padding: 5px 2px;
+    border: 0;
+    border-bottom: 1px solid #b9b7b2;
+    background: transparent;
+    font-family: $open-sans;
+    font-size: 15px;
+    color: #111;
+
+    &:focus {
+        outline: none;
+        border-bottom-color: #111;
+        box-shadow: 0 1px 0 #111;
+    }
+
+    &::placeholder {
+        color: #a3a19c;
+    }
+}
+
+.infSelect {
+    width: auto;
+    padding: 3px 6px;
+    border: 1px solid #b9b7b2;
+    border-radius: 6px;
+}
+
+// ---------- tarjetas negras ----------
+.infCards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.infCards5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.infCardNegra {
+    position: relative;
+    padding: 14px 10px 10px;
+    border-radius: 14px;
+    background-color: $inf-negro;
+    color: white;
+    text-align: center;
+}
+
+.infCardTitulo {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: white;
+}
+
+.infCardUnidad {
+    position: absolute;
+    top: 30px;
+    right: 10px;
+    font-size: 11px;
+    color: $gris-mas-claro;
+}
+
+.infCardValor {
+    margin: 8px 0 10px;
+}
+
+.infGrande {
+    display: block;
+    width: 100%;
+    font-family: $oswald;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: white;
+}
+
+.infInputGrande,
+.infInputScore {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid #555;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    outline: none;
+
+    &:focus {
+        border-bottom-color: white;
+    }
+
+    &::placeholder {
+        color: #666;
+    }
+}
+
+.infCardCambio {
+    padding-top: 7px;
+    border-top: 1px solid #2d2d2d;
+    font-size: 12px;
+    text-align: left;
+
+    small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: .06em;
+        color: $gris-claro;
+    }
+}
+
+.infCambio,
+.infCambioComp {
+    font-weight: 700;
+
+    &.is-bueno {
+        color: $inf-bueno;
+    }
+
+    &.is-malo {
+        color: $inf-malo;
+    }
+
+    &.is-neutro {
+        color: $gris-mas-claro;
+    }
+}
+
+// columna CAMBIO de la comparación con el mes anterior: todos los valores en verde
+.infCambioComp,
+.infCambioComp.is-bueno,
+.infCambioComp.is-malo,
+.infCambioComp.is-neutro {
+    color: $inf-bueno;
+}
+
+.infCardScore {
+    padding: 12px 6px;
+}
+
+.infScoreNum {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 8px;
+
+    .infGrande {
+        width: auto;
+        max-width: 46px;
+        font-size: 30px;
+    }
+
+    small {
+        font-size: 13px;
+        color: $gris-mas-claro;
+    }
+}
+
+// ---------- test antropometría (fila extra de la comparación) ----------
+.infFilaTest {
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr 1.6fr;
+    align-items: start;
+    gap: 12px;
+    padding: 14px 12px;
+    border-top: 2px solid #ecebe7;
+    background-color: #faf9f6;
+    font-size: 13px;
+
+    small {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #777;
+    }
+}
+
+.infTestNum {
+    display: block;
+    font-family: $oswald;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #111;
+
+    small {
+        display: inline;
+        margin: 0;
+        font-size: 15px;
+        color: #555;
+    }
+}
+
+.infTestVacio {
+    display: block;
+    color: #777;
+}
+
+.infBtnTest {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 999px;
+    background-color: #111;
+    color: white;
+    font-family: $open-sans;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #333;
+    }
+}
+
+.infInterp {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: inset 4px 0 0 var(--nivel, #999);
+
+    &.nivel-esencial {
+        --nivel: #5b7fa6;
+    }
+
+    &.nivel-atletico,
+    &.nivel-fitness {
+        --nivel: #3d9b5c;
+    }
+
+    &.nivel-saludable {
+        --nivel: #d9a441;
+    }
+
+    &.nivel-obesidad {
+        --nivel: #c9544d;
+    }
+
+    p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #444;
+    }
+}
+
+// cuadro "Cargar datos" del profe (SweetAlert)
+.testAyuda {
+    margin: 0 0 12px;
+    font-family: $open-sans;
+    font-size: 14px;
+    color: #555;
+}
+
+.testGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    text-align: left;
+}
+
+.testCampo {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-family: $open-sans;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    input {
+        padding: 8px 10px;
+        border: 1px solid #c9c7c1;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 400;
+    }
+}
+
+.testResultado {
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f3f2ef;
+    font-family: $open-sans;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.infInterpTitulo {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.infInterpRango {
+    margin-left: 8px;
+    font-size: 12px;
+    color: #777;
+}
+
+.infAviso {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #fff3cd;
+    color: #664d03;
+    font-size: 13px;
+}
+
+// ---------- comparación ----------
+.infNavMes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+
+    button {
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 50%;
+        background-color: #111;
+        color: white;
+
+        &:disabled {
+            opacity: .3;
+        }
+    }
+}
+
+.infTabla {
+    overflow: hidden;
+    border: 1px solid #dedcd6;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.infFilaComp {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 18px 1fr 1.2fr;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 12px;
+    border-top: 1px solid #ecebe7;
+    font-size: 13px;
+
+    &:first-child {
+        border-top: 0;
+    }
+
+    small {
+        font-size: 10px;
+        color: #777;
+    }
+}
+
+.infFilaCab {
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: #777;
+}
+
+.infFilaLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    i {
+        width: 16px;
+        text-align: center;
+    }
+}
+
+.infFlechaComp {
+    text-align: center;
+    color: #888;
+}
+
+// ---------- fotos (6 por control: grilla + foto en grande) ----------
+.infFotosGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+// "Anterior" / "Actual" centrados justo arriba de la foto
+.infFotoCab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 380px;
+    margin: 0 auto 8px;
+    text-align: center;
+
+    strong {
+        font-family: $bebas-neue;
+        font-size: 24px;
+        font-weight: normal;
+        letter-spacing: .04em;
+        line-height: 1.1;
+        text-transform: uppercase;
+        color: #111;
+    }
+
+    small {
+        font-size: 12px;
+        color: #777;
+    }
+}
+
+// un solo lugar por columna (Anterior / Actual): una foto a la vez, con flechas y título
+.infCarrusel {
+    position: relative;
+    width: 100%;
+    max-width: 380px; // en pantallas anchas la foto no se estira de más
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px dashed #999;
+    border-radius: 12px;
+    background-color: #e8e6e1;
+}
+
+.infMarco {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.infFotoBtn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.infSilueta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #9a9892;
+    font-size: 12px;
+
+    i {
+        font-size: 64px;
+    }
+}
+
+.infCarPrev,
+.infCarNext {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, .55);
+    color: white;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, .75);
+    }
+}
+
+.infCarPrev {
+    left: 6px;
+}
+
+.infCarNext {
+    right: 6px;
+}
+
+.infFotoPie {
+    max-width: 380px;
+    margin: 10px auto 0;
+    text-align: center;
+}
+
+.infFotoNombre {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #111;
+}
+
+.infPuntos {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.infPunto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #c9c7c1;
+
+    &.is-activa {
+        background-color: #111;
+    }
+}
+
+.infSubir {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #111;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #333;
+    }
+}
+
+// visor de la foto en grande (pantalla completa)
+.infLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, .93);
+}
+
+.infLbFigura {
+    margin: 0;
+    text-align: center;
+
+    img {
+        display: block;
+        max-width: min(92vw, 900px);
+        max-height: 80vh;
+        margin: 0 auto;
+        border-radius: 8px;
+        object-fit: contain;
+    }
+
+    figcaption {
+        margin-top: 12px;
+        font-family: $bebas-neue;
+        font-size: 24px;
+        letter-spacing: .04em;
+        color: white;
+    }
+}
+
+.infLbCerrar,
+.infLbPrev,
+.infLbNext {
+    position: absolute;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, .16);
+    color: white;
+    font-size: 18px;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, .3);
+    }
+}
+
+.infLbCerrar {
+    top: 16px;
+    right: 16px;
+}
+
+.infLbPrev,
+.infLbNext {
+    top: 50%;
+    margin-top: -22px;
+}
+
+.infLbPrev {
+    left: 14px;
+}
+
+.infLbNext {
+    right: 14px;
+}
+
+.infNota {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #777;
+}
+
+// ---------- análisis / objetivos / observaciones ----------
+.infDosCol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+}
+
+.infArea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c9c7c1;
+    border-radius: 10px;
+    background-color: white;
+    font-family: $open-sans;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111;
+    resize: vertical;
+
+    &:focus {
+        outline: none;
+        border-color: #111;
+    }
+}
+
+.infTexto {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #222;
+    white-space: pre-wrap;
+}
+
+.infObjetivos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #cfcdc7;
+        font-size: 14px;
+    }
+
+    .infVal {
+        padding-top: 0;
+    }
+}
+
+.infVacio {
+    color: #777;
+}
+
+// ---------- puntaje ----------
+.infPuntaje {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background-color: $inf-negro;
+    color: white;
+
+    > i {
+        font-size: 32px;
+    }
+}
+
+.infPuntajeTxt {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.infPuntajeNum {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    font-family: $oswald;
+    font-size: 44px;
+    font-weight: 600;
+
+    small {
+        font-size: 18px;
+        color: $gris-mas-claro;
+    }
+}
+
+.infPuntajeMsg {
+    flex: 1;
+    padding-left: 18px;
+    border-left: 1px solid #333;
+    font-size: 13px;
+    line-height: 1.4;
+    color: $gris-mas-claro;
+
+    strong {
+        color: white;
+    }
+}
+
+// ---------- pie ----------
+.infFirmaFila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.infFirma {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+
+    strong {
+        font-size: 12px;
+    }
+
+    .infMatricula {
+        margin-top: 2px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #333;
+    }
+}
+
+.infFirmaImg {
+    display: block;
+    width: 130px;
+    height: auto;
+    margin-bottom: 4px;
+}
+
+.infLogoPie {
+    width: 92px;
+    height: auto;
+    filter: invert(1);
+}
+
+.infFrase {
+    max-width: 300px;
+    margin: 0;
+    font-family: $bebas-neue;
+    font-size: 30px;
+    line-height: 1.1;
+    text-align: right;
+}
+
+// ---------- header finito (solo panel del profe) ----------
+// el doble selector le gana a los tamaños de mobile/tablet de _header.scss
+.header.headerFino {
+    height: 76px;
+    padding: 0 16px;
+
+    .imgLogoInicio {
+        width: 66px;
+        margin: 0;
+    }
+
+    .barra-vertical {
+        height: 48px;
+        margin: 0;
+    }
+
+    .inicio {
+        margin: 0;
+        font-size: 27px;
+    }
+
+    .nav2 {
+        gap: 12px;
+    }
+
+    .carritoIcono {
+        margin: 0;
+        font-size: 26px;
+    }
+}
+
+.mainInforme.mainInformeAdmin {
+    padding-top: 98px;
+}
+
+// ---------- panel del profe ----------
+.adminCaja {
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: $inf-panel;
+    color: #111;
+    font-family: $open-sans;
+
+    h2 {
+        margin: 0 0 6px;
+        font-family: $bebas-neue;
+        font-size: 30px;
+    }
+
+    p {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    label {
+        display: block;
+        margin: 10px 0 4px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    input {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #c9c7c1;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .adminBtn {
+        width: 100%;
+        margin-top: 16px;
+    }
+}
+
+.adminSesion,
+.adminBuscar,
+.adminAlumno {
+    margin: 0 0 12px;
+    font-family: $open-sans;
+}
+
+.adminSesion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: $gris-mas-claro;
+
+    strong {
+        color: white;
+    }
+}
+
+.adminBuscar {
+    padding: 16px;
+    border-radius: 14px;
+    background-color: $inf-panel;
+    color: #111;
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 10px;
+        border: 1px solid #c9c7c1;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+}
+
+.adminBuscarFila {
+    display: flex;
+    gap: 8px;
+}
+
+.adminMsg,
+.adminError {
+    min-height: 18px;
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #a32d2d;
+}
+
+.adminAlumno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background-color: $gris-oscuro;
+    color: white;
+
+    strong {
+        font-size: 15px;
+    }
+}
+
+.adminControles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+
+    select {
+        padding: 6px 8px;
+        border: 0;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+}
+
+.adminBtn {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #111;
+    color: white;
+    font-family: $open-sans;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #333;
+    }
+
+    &:disabled {
+        opacity: .5;
+    }
+}
+
+.adminBtnChico {
+    padding: 6px 12px;
+    border: 1px solid $gris-mas-claro;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, .12);
+    }
+}
+
+.adminBtnPeligro {
+    border-color: #c9544d;
+    color: #f09a95;
+}
+
+.adminGuardarBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 6px;
+    background-color: $inf-fondo;
+    border-top: 1px solid #333;
+}
+
+.adminEstado {
+    font-family: $open-sans;
+    font-size: 13px;
+    color: $gris-mas-claro;
+
+    &[data-tipo="ok"] {
+        color: $inf-bueno;
+    }
+
+    &[data-tipo="pendiente"] {
+        color: $inf-malo;
+    }
+
+    &[data-tipo="error"] {
+        color: #f09a95;
+    }
+}
+
+// pantallas anchas: más aire a los costados y los datos del alumno en una sola fila
+@media (min-width: 769px) {
+    .mainInforme {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .infPanel {
+        padding: 22px 28px;
+    }
+
+    .infDatos {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+@media (max-width: 430px) {
+    .mainInforme {
+        padding-top: 118px;
+    }
+
+    .infHeader h1 {
+        font-size: 32px;
+    }
+
+    .infHeader .infLinea {
+        width: 80%;
+        margin-bottom: 14px;
+    }
+
+    .infPanel {
+        padding: 14px;
+    }
+
+    .infDatos,
+    .infDosCol {
+        grid-template-columns: 1fr;
+    }
+
+    .infCards,
+    .infCards5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .infGrande {
+        font-size: 30px;
+    }
+
+    .infFilaComp {
+        grid-template-columns: 1.5fr 1fr 12px 1fr 1.2fr;
+        gap: 3px;
+        padding: 10px 8px;
+        font-size: 11.5px;
+    }
+
+    .infFilaLabel {
+        font-size: 10.5px;
+
+        i {
+            display: none;
+        }
+    }
+
+    .infFilaTest {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .infFilaTest .infFilaLabel i {
+        display: inline-block;
+    }
+
+    .infFilaTest .infFilaLabel {
+        font-size: 12px;
+    }
+
+    .infFotosGrid {
+        gap: 10px;
+    }
+
+    .infPuntaje {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .infPuntajeMsg {
+        flex-basis: 100%;
+        padding: 10px 0 0;
+        border-top: 1px solid #333;
+        border-left: 0;
+    }
+
+    .infFirmaFila {
+        flex-wrap: wrap;
+    }
+
+    .infFrase {
+        flex-basis: 100%;
+        max-width: none;
+        text-align: center;
+    }
+
+    .adminAlumno {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (min-width: 431px) and (max-width: 768px) {
+    .mainInforme {
+        padding-top: 136px;
+    }
+
+    .infCards5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

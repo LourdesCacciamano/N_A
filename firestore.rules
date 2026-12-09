@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // el profe: cuenta de Firebase Auth con el permiso "admin" (se crea con crearAdmin.js)
+    function esAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /usuarios/{dni} {
+      // el sitio lee cada usuario por su DNI (Mi Plan, Cuota, login), sin listar a todos
+      allow get: if true;
+      allow list: if esAdmin();
+      allow create, delete: if esAdmin();
+
+      // un alumno (sesión anónima del sitio) solo puede tocar sus pesos de Mi Plan
+      allow update: if esAdmin()
+        || (request.auth != null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pesos']));
+
+      // informes de progreso: los ve quien conoce el DNI, solo el profe los edita
+      match /informes/{informe} {
+        allow read: if true;
+        allow write: if esAdmin();
+
+        match /fotos/{foto} {
+          allow read: if true;
+          allow write: if esAdmin();
+        }
+      }
+    }
+  }
+}

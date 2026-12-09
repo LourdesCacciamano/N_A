@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const menuMiPlan = document.getElementById("menuMiPlan");
     const menuCuota = document.getElementById("menuCuota");
+    const menuInforme = document.getElementById("menuInforme");
     const btnLogin = document.getElementById("btnLogin");
     const btnLogout = document.getElementById("btnLogout");
 
@@ -21,12 +22,14 @@ document.addEventListener("DOMContentLoaded", function () {
         // usuario logueado
         if (menuMiPlan) menuMiPlan.style.display = "block";
         if (menuCuota) menuCuota.style.display = "block";
+        if (menuInforme) menuInforme.style.display = "block";
         if (btnLogin) btnLogin.style.display = "none";
         if (btnLogout) btnLogout.style.display = "block";
     } else {
         // usuario NO logueado
         if (menuMiPlan) menuMiPlan.style.display = "none";
         if (menuCuota) menuCuota.style.display = "none";
+        if (menuInforme) menuInforme.style.display = "none";
         if (btnLogin) btnLogin.style.display = "block";
         if (btnLogout) btnLogout.style.display = "none";
     }
